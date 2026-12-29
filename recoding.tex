@@ -1,0 +1,726 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm,headheight=15pt,headsep=8mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks,pdfauthor={},pdftitle={Linear recoding for acceleration in rational bases}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\calK}{\mathcal K}
+\newcommand{\calU}{\mathcal U}
+\newcommand{\fl}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\newcommand{\shortname}{Linear recoding for acceleration in rational bases}
+\makeatletter
+\def\ps@working{\def\@oddhead{\small\rmfamily\shortname\hfill PREPRINT}
+\let\@evenhead\@oddhead
+\def\@oddfoot{\hfil\small\thepage\hfil}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{working}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{2pt}
+\clubpenalty=10000
+\widowpenalty=10000
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\bfseries PREPRINT\hfill 30 DECEMBER 2026}
+\par\vspace{6pt}\hrule\vspace{14pt}
+{\raggedright\LARGE\bfseries Linear recoding for acceleration\\[3pt]
+in rational bases\par}
+\vspace{8pt}
+{\small\itshape AI-assisted research. Internal review only. No external peer review or formal
+verification. No priority claim is made.\par}
+\vspace{11pt}
+
+\noindent\textbf{Abstract.}
+For coprime \(2\le q<p<q^2\), consider a positive integer orbit
+\(qX_{i+1}=pX_i+d_i\) with bounded nonnegative digits.
+After reading one prefix, choose a nonzero integer filter of degree
+\(O(m)\) with unrestricted coefficients. Its output must drive an
+integer recurrence in base \((p/q)^m\) in all \(m\) phases.
+The common positive integer multiplier, \(X_0\) and all initial
+phase states have absolute value at most \(e^{O(m)}\).
+For each fixed \(\varepsilon>0\), a prefix of length \(O(m)\)
+forces a maximum absolute output of at least
+\(p^m m^{-\log p/(2\log(q^2/p))-\varepsilon}\).
+Every such filter with output \(O(p^m)\) vanishes at all but
+\(O(\log m)\) roots of \(q^m z^m-p^m\).
+For large prime \(m\), the usual block sum, when feasible, is the unique
+minimizer up to sign among filters of degree below \(m\).
+For unfiltered digits we give a doubly exponential lower bound on the
+height needed to realize all phases on a longer prefix.
+
+\section{One word and all its phases}
+
+All logarithms are natural. Fix coprime integers \(p,q\) and an integer
+\(A\) with
+\[
+  2\le q<p<q^2,\qquad A\ge1,\qquad
+  \lambda=p/q,\quad g=\log\lambda,\quad \Gamma=\log(q^2/p)>0 .
+\]
+A word \(d_0,\ldots,d_{N-1}\) comes from an integer orbit if there are
+integers \(X_0,\ldots,X_N\) with
+\begin{equation}\label{source}
+ X_0\ge1,\qquad qX_{i+1}=pX_i+d_i,\quad 0\le d_i\le A\quad(0\le i<N).
+\end{equation}
+We require only the indicated finite realization.
+Write \(S\) for the forward shift, so that \(P(S)x_i=\sum_j P_j x_{i+j}\)
+for \(P(z)=\sum_j P_j z^j\).
+For a positive stride \(m\) put
+\[
+ T_m(z)=q^mz^m-p^m,\qquad
+ A_m(z)=\frac{T_m(z)}{qz-p}=\sum_{j=0}^{m-1}p^{m-1-j}q^j z^j.
+\]
+Iterating \eqref{source} gives \(T_m(S)X_i=A_m(S)d_i\) at every
+\(0\le i\le N-m\). We ask which other linear combinations of the
+digits can serve as the driving term of the accelerated recurrence.
+
+For \(0\ne L\in\Z[z]\), \(\ell=\deg L<N\), put
+\[
+ w_i=L(S)d_i\quad(0\le i<N-\ell),\qquad W=\max_{0\le i<N-\ell}|w_i|.
+\]
+A realization consists of a positive integer \(D\) and integers
+\(Y_0,\ldots,Y_{N-\ell+m-1}\) satisfying
+\begin{equation}\label{target}
+ q^mY_{i+m}=p^mY_i+D w_i\quad(0\le i<N-\ell).
+\end{equation}
+Its height is \(H=\max(D,|Y_0|,\ldots,|Y_{m-1}|)\).
+The same \(L,D\) work at all positions, including every residue class
+modulo \(m\). We impose no sign condition on \(Y\), no coprimality
+condition on \(D\), and no prescribed map from \(X\) to \(Y\).
+With \(K\ge1\) fixed, call \(L\) \emph{admissible} if \(\ell\le Km\)
+and some realization has \(H\le e^{Km}\). The filter and realization
+may be chosen after observing the entire word.
+
+\begin{theorem}\label{main}
+Fix \(K\ge1\), \(c>0\), \(\varepsilon>0\) and \(\eta>0\).
+There are \(C,m_0\) depending only on these parameters and \(p,q,A\)
+such that the following holds for \(m\ge m_0\), \(N\ge\ceil{Cm}\)
+and any word as in \eqref{source} with \(X_0\le e^{Km}\).
+Every admissible filter satisfies
+\begin{equation}\label{lower}
+                W\ge p^m m^{-\log p/(2\Gamma)-\varepsilon}.
+\end{equation}
+For the same word, the union
+\begin{equation}\label{exception}
+ \bigcup_{\substack{L\ {\rm admissible}\\ W\le c p^m}}
+ \{\theta\in\C:T_m(\theta)=0,\ L(\theta)\ne0\}
+ \quad\text{has size at most}\quad
+ (\tfrac1{2\Gamma}+\eta)\log m .
+\end{equation}
+If the least prime factor \(s\) of \(m\) satisfies
+\begin{equation}\label{rough}
+ s-1>(\tfrac1{2\Gamma}+\eta)\log m ,
+\end{equation}
+then \(A_m\mid L\) in \(\Z[z]\) for every admissible filter with
+\(W\le c p^m\).
+\end{theorem}
+
+\begin{corollary}\label{optimal}
+Suppose the hypotheses of Theorem~\ref{main} hold with
+\(c\ge\max(1,A/(p-q))\) and \eqref{rough}.
+Every admissible \(L\) of degree below \(m\) has \(W\ge p^{m-1}\).
+If also \(\max_{0\le i<m}X_i\le e^{Km}\), the minimum over these filters is
+\[
+             W_0=\max_{0\le i\le N-m} A_m(S)d_i,
+\]
+attained precisely by \(L=A_m\) and \(L=-A_m\).
+\end{corollary}
+
+The extra height condition holds for fixed \(X_0\) and \(K>g\) once
+\(m\) is large, since \(X_i\le (X_0+A)\lambda^i\).
+Whenever the natural realization is available, its output is at most
+\(A(p^m-q^m)/(p-q)\). Thus \eqref{lower} has the correct exponential
+base. We make no claim of optimality for its power of \(m\).
+
+\paragraph{Background.}
+The integer transitions and the bottom words in rational base
+numeration appear in Akiyama, Marsault and Sakarovitch~\cite[Def.~6,
+Def.~19 and Properties~21--22]{AMS}. Taking \(d_i\) to be the least
+nonnegative residue of \(-pX_i\bmod q\) gives an infinite example
+from every positive \(X_0\) when \(A\ge q-1\).
+The block alphabet of Frougny et al.~\cite[(3), Def.~2.5]{FHPS}
+gives the weights of \(A_m\) on reversing a block and clearing
+denominators by \(q^{m-1}\).
+For parallel addition in base \(p^m/q^m\), the minimum size of a
+contiguous integer alphabet containing zero is \(p^m+q^m\)
+\cite[Thm.~46]{FPS}. That problem requires an algorithm on all inputs.
+Our cost measures the largest absolute output actually reached on one
+word, with no addition or closure condition.
+
+Polynomial divisibility also occurs in the coding of bounded
+two-sided sequences, for example in Schmidt~\cite[Prop.~3.3]{Sch}.
+If one required \(Y=Q(S)X\) for a fixed rational polynomial \(Q\) and
+a formal identity for every \(X\), direct substitution would give
+\(A_m Q=D L\), hence \(A_m\mid L\) by primitivity. On a finite word
+one must derive the restrictions from the observed digits. Section~\ref{limits}
+gives a composite stride example where this formal conclusion fails.
+
+\section{Finding a nonsingular Hankel matrix}
+
+Write \(H_a=(d_{i+j})_{0\le i,j<a}\). Call \(a\) normal when
+\(\det H_a\ne0\), and count zero as normal. For a polynomial we use the
+usual coefficient norms \(\|\cdot\|_1,\|\cdot\|_2\).
+
+\begin{lemma}\label{normal}
+Choose an integer \(R>1\) with \(Rg>2\log q\) and
+\(R\log q>2g+1\). For every sufficiently large integer \(u\), if
+\(\log(X_0+A)\le u\) and \eqref{source} holds for \(N\ge 2(R+3)u\),
+there is a normal \(a\) with \(u\le a\le (R+3)u\).
+\end{lemma}
+\begin{proof}
+Suppose otherwise. Put \(J=(R+3)u\) and let \(b<u\) be the last
+normal order before \(u\). There is a monic rational polynomial \(V\)
+of degree \(b\) such that \(V(S)d_i=0\) for \(i<b\), by solving with
+\(H_b\). Use \(V=1\) if \(b=0\). If the first nonzero output occurs
+at \(j<J\), replace columns \(b,\ldots,j\) of \(H_{j+1}\) by the
+combinations specified by \(V,zV,\ldots,z^{j-b}V\). The change is
+unit triangular. The upper right block vanishes and the lower right
+block has constant nonzero antidiagonal with zeros above it. This
+would make \(j+1\) normal. Hence the recurrence holds for \(i<J\).
+
+Set \(T=Ru\) and \(v=2u+1\). The \(T\times v\) prefix Hankel matrix
+has rank at most \(b\) by this recurrence. Take \(M=Av+1\).
+On the integer box \(\{0,\ldots,M\}^v\), a row basis has at most
+\((AvM+1)^u<(M+1)^v\) outputs. Subtracting two inputs gives a nonzero
+\(P\in\Z[z]\) of degree at most \(2u\), with
+\(\|P\|_1\le vM\) and \(P(S)d_i=0\) for \(i<T\).
+
+If \(P=(qz-p)Q\), Gauss's lemma gives integral \(Q\), and
+\((p-q)\|Q\|_1\le\|P\|_1\). Put \(y_i=Q(S)d_i\). Then
+\(qy_{i+1}=py_i\) for \(i<T\), so \(q^T\mid y_0\).
+Since \(|y_0|\le AvM<q^T\), the quotient still annihilates all \(T\)
+rows. Repeating, assume \(P(\lambda)\ne0\), so
+\(|P(\lambda)|\ge q^{-2u}\).
+
+Now \(x_i=P(S)X_i\) obeys the same homogeneous recurrence up to \(T\).
+We have \(q^T\mid x_0\) and
+\[
+           |x_0|\le vM(X_0+A)\lambda^{2u}<q^T,
+\]
+so \(x_T=0\). Yet for \(0\le i\le 2u\), iteration gives
+\[
+ X_{T+i}=\lambda^i C_T-\alpha_i,\qquad
+ C_T=X_T+\frac1p\sum_{j=0}^{2u-1}d_{T+j}\lambda^{-j},\qquad
+ 0\le\alpha_i\le A/(p-q).
+\]
+Indeed \(\alpha_i\) is \(\lambda^i/p\) times the tail starting at \(j=i\).
+As \(C_T\ge X_T\ge\lambda^T\), we get
+\(|x_T|\ge\lambda^T q^{-2u}-AvM>0\), a contradiction.
+Both strict comparisons follow from the choice of \(R\) for large \(u\).
+\end{proof}
+
+\section{Short relations and missing roots}
+
+Fix a normal \(a\ge2\) and use the first \(2a-1\) digits only. In this
+section the digits need only lie in \(\{0,\ldots,A\}\).
+For \(1\le r<a\), write \(t=a-r,\ n=a+r\), and set
+\[
+ \calK_r=\{P\in\Q[z]:\deg P<n,\ P(S)d_i=0\ (0\le i<t)\}.
+\]
+The \(t\times n\) Hankel matrix of these equations has rank \(t\)
+by its first \(a\) columns, so \(\dim\calK_r=2r\).
+For \(B\ge n\) let \(\calU\) be the rational span of the integral
+\(P\in\calK_r\) with \(\|P\|_1\le B\), and put
+\(\delta=2r-\dim\calU\).
+
+\begin{lemma}\label{box}
+With \(C_A=\pi e A^2/6\),
+\begin{equation}\label{defect}
+             \delta\le \frac{t\log(C_A n)}
+                      {2\log(\fl{B/n}+1)} .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Choose \(t+\delta\) standard coordinate vectors forming a basis
+modulo \(\calU\) in \(\Q^n\). Put \(b=\fl{B/n}\) and let the
+corresponding coordinates range independently over \(\{0,\ldots,b\}\),
+with the others zero. The Hankel matrix is injective on this box.
+Indeed, a collision gives a difference of norm at most \(nb\) in
+\(\calU\), hence zero by the choice of coordinates.
+
+Let the input be uniform. Add independent uniform noise on
+\([0,1)^t\) to the integer output. Its density \(f\) is constant on
+the union of \((b+1)^{t+\delta}\) disjoint unit cubes, with each
+coordinate of variance at most
+\[
+        (A^2 n b(b+2)+1)/12\le V:=A^2 n(b+1)^2/12.
+\]
+Let \(\rho\) be the Gaussian density with the mean of \(f\) and
+covariance matrix \(V I_t\). By \(\log x\le x-1\),
+\(\int_{f>0} f\log(\rho/f)\le0\). Thus
+\[
+ (t+\delta)\log(b+1)=-\int f\log f
+ \le-\int f\log\rho\le \tfrac t2\log(2\pi e V).
+\]
+Cancelling \(t\log(b+1)\) proves \eqref{defect}.
+\end{proof}
+
+For any finite sequence \(x\) write
+\[
+ F_x(z)=\sum_i x_i z^{-i-1},\qquad R_P(x)=[P F_x]_{\ge0},
+\]
+where brackets retain nonnegative powers. The coefficient of \(z^{-i-1}\)
+in \(P F_x\) equals \(P(S)x_i\) whenever the full window is present.
+In particular
+\begin{equation}\label{identity}
+ R_{UV}(x)=U R_V(x)+R_U(V(S)x)
+\end{equation}
+whenever the first \(\deg U+\deg V\) entries of \(x\) are available.
+The next argument uses the two polynomial coordinates of a Pad\'e
+pair. For background on such pairs see Bultheel and Van Barel~\cite{BV}.
+
+\begin{lemma}\label{interp}
+Suppose \(\delta<r\). At most \(\delta\) distinct points \(\theta\in\C\)
+admit a nonzero linear functional on \(\C^2\) vanishing on
+\[
+                (P(\theta),R_P(d)(\theta))\qquad(P\in\calU).
+\]
+The functional may depend on the point.
+\end{lemma}
+\begin{proof}
+Take a basis \(P_1,P_2\) of \(\calK_1\).
+Since \(\deg P_i\le a\) and \(P_iF_d-R_{P_i}(d)=O(z^{-a})\)
+at infinity, the determinant of their two pairs
+\((P_i,R_{P_i}(d))\) is constant. If it vanished, both pairs would
+be polynomial multiples of one coprime pair \((V,U)\) over \(\Q\).
+One multiplier would have positive degree, so \(\deg V<a\) and
+\(V F_d-U=O(z^{-a-1})\). This contradicts invertibility of \(H_a\),
+as \(V\ne0\) would annihilate its rows.
+
+The \(2r\) pairs obtained by multiplying either basis pair by
+\(1,z,\ldots,z^{r-1}\) still have remainder \(O(z^{-t-1})\). Their
+first coordinates have degree below \(n\). The nonzero constant
+determinant gives independence, so they span the graph of
+\(P\mapsto R_P(d)\) on \(\calK_r\).
+At any \(k\le r\) distinct complex points one can therefore prescribe
+the pair values arbitrarily over \(\C\). Invert the two by two matrix
+at each point and interpolate the two multiplier polynomials of
+degree below \(r\). Hence the \(k\) nonzero functionals at such points
+impose \(k\) independent conditions. Complexification preserves the
+codimension \(\delta\), ruling out \(k=\delta+1\).
+\end{proof}
+
+\begin{proposition}\label{charge}
+For fixed \(a,r,B\) with \(\delta<r\), consider any family of
+realizations \eqref{target} on this prefix or on longer words sharing
+it, with arbitrary strides \(m\) and \(\ell<t\). Require
+\begin{equation}\label{budget}
+ \log B<\Gamma a-(r+m)\log p-\ell\log q
+           -\log H-\log\left(1+\frac{W}{p^m-q^m}\right).
+\end{equation}
+In the entire family there are at most \(\delta\) distinct points
+with \(T_m(\theta)=0\), \(L(\theta)\ne0\) for some member.
+\end{proposition}
+\begin{proof}
+Take any integral \(P\in\calK_r\) of one-norm at most \(B\).
+For \(0\le i<t-\ell\), \(P(S)w_i=L(S)P(S)d_i=0\).
+Consequently \(v_i=P(S)Y_i\) satisfies \(q^m v_{i+m}=p^m v_i\)
+on the same range. For every \(0\le j<m\), we get
+\[
+ q^{m\fl{(t-\ell)/m}}\mid v_j,\qquad
+ |v_j|\le BH\left(1+\frac{W}{p^m-q^m}\right)\lambda^{n-1+m}.
+\]
+The second bound follows by iterating \eqref{target} along each
+phase to bound \(Y_{j+i}\), \(0\le i<n\). Each such iteration
+uses at most \((n-1+m)/m\) steps.
+The logarithm of the modulus minus that of the upper bound is at
+least the right side of \eqref{budget} minus \(\log B\), since
+\(t\log q-n g=\Gamma a-r\log p\).
+Hence \(v_0=\cdots=v_{m-1}=0\).
+
+Apply \eqref{identity} in both orders to \(P T_m\) on \(Y\) and
+\(P L\) on \(d\). Since \(R_{T_m}(P(S)Y)=R_L(P(S)d)=0\), we get
+\[
+ T_m R_P(Y)-P R_{T_m}(Y)
+             =D\big(LR_P(d)-P R_L(d)\big).
+\]
+All terms are finite. The longest digit window ends by index
+\(t+n-2=2a-2\), and the required \(Y\) values exist because
+\(\ell<t\). At a root \(\theta\) of \(T_m\) this says
+\begin{equation}\label{functional}
+  (R_{T_m}(Y)-D R_L(d))(\theta)P(\theta)
+               +D L(\theta)R_P(d)(\theta)=0 .
+\end{equation}
+The relation extends by linearity to \(\calU\). If \(L(\theta)\ne0\),
+the second coefficient is nonzero. Apply Lemma~\ref{interp}, choosing
+one witness for each distinct point.
+\end{proof}
+
+\section{From divisibility to output size}\label{proof}
+
+\paragraph{Choosing a common prefix.}
+Fix \(c_0=\max(c,1,A/(p-q))\). We need only bound filters with
+\(W\le c_0p^m\). Choose \(0<\sigma<\Gamma\) so small that
+\[
+      \frac1{2(\Gamma-\sigma)}
+      <\frac1{2\Gamma}+\min(\eta,\varepsilon/\log p).
+\]
+Take \(R\) as in Lemma~\ref{normal} and \(C_0>2K+2\) so large that
+\[
+ \sigma C_0>\log p+K\log q+K+1,\qquad
+ g(C_0-K-1)>K\log 2+1 .
+\]
+Use \(C=2(R+3)(C_0+1)\) and \(u=\ceil{C_0m}\). For all large \(m\)
+we have \(\log(X_0+A)\le u\). Choose a normal \(a\) as in the lemma
+and set
+\[
+   r=\ceil{\sqrt{a\log a}},\qquad B=e^{(\Gamma-\sigma)a}.
+\]
+Then \(a\asymp m\), \(\ell<t\), \(B\ge n\), and \eqref{budget}
+holds uniformly. Indeed the slack is at least
+\(\sigma a-(r+m)\log p-\ell\log q-Km-O_{p,q,c_0}(1)>0\).
+Lemma~\ref{box} gives
+\begin{equation}\label{small}
+ \delta\le\left(\frac1{2(\Gamma-\sigma)}+o(1)\right)\log m<r .
+\end{equation}
+Proposition~\ref{charge} proves \eqref{exception} even with \(c_0\)
+in place of \(c\).
+
+\paragraph{Cyclotomic factors.}
+Write \(\Phi_j\) for the \(j\)-th cyclotomic polynomial and
+\(\varphi\) for Euler's totient. We have
+\[
+    T_m=\prod_{j\mid m} B_j,\qquad
+    B_j(z)=p^{\varphi(j)}\Phi_j(qz/p).
+\]
+Each \(B_j\) is irreducible over \(\Q\) by cyclotomic irreducibility,
+and primitive over \(\Z\) since its extreme coefficients have coprime
+absolute values \(q^{\varphi(j)},p^{\varphi(j)}\).
+Recall the elementary irreducibility argument. The product formula
+for \(z^j-1\) gives monic integral \(\Phi_j\) by induction and monic
+division. If a primitive root \(\zeta\) and \(\zeta^b\), for a prime
+\(b\nmid j\), belonged to distinct monic irreducible factors \(f,h\),
+then \(f(z)\mid h(z^b)\). Reduction modulo \(b\) would give a common
+factor of \(f,h\) there, since \(h(z^b)\equiv h(z)^b\).
+This contradicts separability of \(z^j-1\) modulo \(b\). Multiplying
+such prime exponents reaches all primitive roots.
+
+For the filter under consideration let \(E\) be the product of the
+\(B_j\) with \(j\mid m\) that do not divide \(L\). Take \(E=1\)
+for an empty product. Put
+\begin{equation}\label{quotient}
+       h=\deg E\le\delta,\qquad F=T_m/E,\qquad L=FQ .
+\end{equation}
+The degree bound counts the missing roots, and \(Q\in\Z[z]\setminus
+\{0\}\) by Gauss's lemma. Under \eqref{rough}, every \(j\mid m\)
+with \(j>1\) has \(\varphi(j)\ge s-1>\delta\), so only \(B_1=qz-p\)
+can be missing. This proves the divisibility assertion.
+
+\paragraph{Bounding the quotient.}
+For \(P=b\prod_i(z-\alpha_i)\ne0\) write
+\(\mathcal M(P)=|b|\prod_i\max(1,|\alpha_i|)\).
+This multiplicative measure satisfies
+\[
+       \mathcal M(P)\le\|P\|_2,\qquad
+       \|P\|_1\le 2^{\deg P}\mathcal M(P).
+\]
+For the first inequality replace each factor with \(|\alpha_i|<1\)
+by \(1-\overline{\alpha_i}z\). This preserves modulus on the unit
+circle and thus coefficient two-norm by orthogonality. The new
+constant coefficient has modulus \(\mathcal M(P)\). The second
+inequality follows by multiplying the one-norms of the factors.
+
+Use the \(a-\ell\) coefficient columns of \(L,zL,\ldots,z^{a-\ell-1}L\)
+in dimension \(a\) and complete them by an orthonormal basis of their
+orthogonal complement. Each Gram--Schmidt residual of the first
+columns is \(L\) times a monic polynomial, hence has norm at least
+\(\mathcal M(L)\). This is the finite Gram determinant argument for
+shifted polynomials, cf.~\cite[Thm.~2.1]{Simon}. The absolute
+determinant is at least \(\mathcal M(L)^{a-\ell}\).
+Left multiplication by the integral matrix \(H_a\) can only increase
+this absolute determinant or leave it unchanged. The first columns
+now have norms at most \(\sqrt a\, W\) and the others at most \(Aa\)
+by the Frobenius norm bound. Hadamard's inequality gives
+\[
+       \mathcal M(L)\le \sqrt a\,W(Aa)^{\ell/(a-\ell)}.
+\]
+Since \(\mathcal M(F)=p^{m-h}\), \(h=O(\log m)\) and
+\(a\ge C_0m\), we conclude
+\begin{equation}\label{control}
+       \mathcal M(Q)\le m^{O(1)},\qquad
+       \|Q\|_1\le 2^\ell m^{O(1)}.
+\end{equation}
+
+\paragraph{Recovering an integer output.}
+Put \(x_i=Q(S)d_i\). Since \(Q\ne0\) has degree below \(a\),
+invertibility of \(H_a\) gives an \(i<a\) with \(|x_i|\ge1\).
+From \(T_m Q=E L\) we have
+\[
+        x_j=\lambda^{-m}x_{j+m}-p^{-m}E(S)w_j.
+\]
+Iterate from \(i\) for \(k=\fl{(2a-2-\deg Q-i)/m}\) steps.
+All windows fit because \(m+\deg Q=h+\ell\). Summing the geometric
+series yields
+\begin{equation}\label{back}
+       1\le A\lambda^{-km}\|Q\|_1+
+                           \frac{\|E\|_1 W}{p^m-q^m}.
+\end{equation}
+Here \(km\ge a-1-\ell-m\). By \eqref{control} and the choice of
+\(C_0\), the first term is \(O(e^{-\kappa m})\) for some fixed
+\(\kappa>0\). Only this term carries the polynomial loss from the
+determinant estimate.
+
+For \(x=q/p<1\) the identity
+\(\Phi_j(y)=\pm\prod_{b\mid j}(1-y^b)^{\mu(j/b)}\), by M\"obius
+inversion, gives
+\[
+            \|B_j\|_1\le p^{\varphi(j)}
+                 \prod_{b\ge1}(1-x^b)^{-1}.
+\]
+Indeed, at \(y=xz\) each factor or its inverse has absolutely
+summable coefficients with sum of absolute values at most
+\((1-x^b)^{-1}\), and \(\sum_{b\ge1}x^b<\infty\).
+The number of factors of \(E\) is \(O(h^{2/3})\).
+To see this, \(\varphi(j)\ge\sqrt{j/2}\) by multiplication over prime
+powers, since \(\varphi(b^v)^2/b^v\ge1\) for primes \(b\) except
+when \(b^v=2\), where the ratio is \(1/2\).
+Thus \(k'\) distinct indices contribute at least
+\(\sum_{i=1}^{k'}\sqrt{i/2}\) to the degree. It follows that
+\[
+     \|E\|_1\le p^h\exp\big(O_{p,q}(h^{2/3})\big).
+\]
+Combining \eqref{small}, \eqref{back} and this estimate gives
+\[
+ \log W\ge m\log p-
+           \left(\frac{\log p}{2(\Gamma-\sigma)}+o(1)\right)\log m .
+\]
+This proves \eqref{lower} by the choice of \(\sigma\) and completes
+the proof of Theorem~\ref{main}.
+
+\begin{proof}[Proof of Corollary~\ref{optimal}]
+If \(W\le c p^m\), the degree bound and divisibility give
+\(L=k A_m\) for a nonzero integer \(k\).
+The first column of \(H_a\) contains a positive digit \(d_i\).
+The full block starting there fits since \(a>m\) and \(N\ge2a-1\).
+All digits are nonnegative, so \(A_m(S)d_i\ge p^{m-1}\).
+The same lower bound on \(W\) holds trivially if \(W>c p^m\).
+When the extra height condition holds, \(D=1,\ Y=\pm X\) realizes
+\(\pm A_m\) with \(W_0\le c p^m\). Every competitor with \(W\le W_0\)
+has degree exactly \(m-1\) and hence the same output window, with
+\(W=|k| W_0\). This gives exactly the two stated filters. The
+realization parameters need not be unique.
+\end{proof}
+
+\section{Several strides on the same prefix}
+
+The roots counted in Proposition~\ref{charge} can be shared by different
+strides. Write \(\log^+ x=\max(0,\log x)\) for \(x>0\), and
+\(\log^+0=0\).
+
+\begin{theorem}\label{average}
+Fix \(K\ge1\). For a sufficiently large constant \(C\) and all
+sufficiently large integers \(M\), take one word as in \eqref{source}
+with \(X_0\le e^{KM}\), \(N\ge\ceil{2CM}\).
+For every \(M\le m\le 2M\) independently choose an admissible
+filter and denote its output maximum by \(W_m\). Set \(W_m=\infty\)
+if none exists. Then
+\begin{equation}\label{sum}
+            \sum_{m=M}^{2M}\log^+(p^m/W_m)
+                          \ll_{p,q,A,K} M\sqrt{\log M}.
+\end{equation}
+For \(\alpha>0\), at most \(O_{p,q,A,K}(M/(\alpha\sqrt{\log M}))\)
+strides admit an output with \(W_m<p^m m^{-\alpha}\).
+\end{theorem}
+\begin{proof}
+Use the prefix construction of Section~\ref{proof} with
+\(\sigma=\Gamma/2\), choosing \(C_0,C\) by the two strict size
+conditions there and taking \(u=\ceil{2C_0M}\). This gives the
+same \(a,r,B\) for every stride. As \(a\ge C_0m\) and \(a\asymp m\),
+\eqref{budget} and \eqref{back} hold uniformly for the choices
+with \(W_m<p^m\). All their missing roots together number \(O(\log M)\).
+
+Let \(\mathcal J\) be the set of indices \(j\) of the factors \(B_j\)
+missing for at least one such choice. Distinct indices give disjoint
+root sets, so \(\sum_{j\in\mathcal J}\varphi(j)\ll\log M\).
+For each contributing stride the crude bound
+\(\|E\|_1\le(p+q)^h\), obtained by multiplying linear factors,
+and \eqref{back} give
+\[
+      \log(p^m/W_m)\ll 1+
+             \sum_{\substack{j\in\mathcal J\\ j\mid m}}\varphi(j).
+\]
+There are at most \(2M/j\) multiples of \(j\) in the interval.
+Split the sum of \(\varphi(j)/j\) at \(J=\sqrt{\log M}\).
+The indices up to \(J\) contribute at most \(J\), the rest at most
+\(O((\log M)/J)\). This proves \eqref{sum}. One may choose a
+minimizer at each stride, since attainable outputs have integral
+maxima. Each stride counted in the last assertion then contributes
+more than \(\alpha\log M\).
+\end{proof}
+
+\section{The height of unfiltered phases}\label{height}
+
+Take \(L=1\) in \eqref{target}, with no height cap. Write
+\(H_m^*(N)\) for the minimum height of a realization on the first
+\(N\) digits. This is finite for any word. Set \(D=1\). In each
+phase of length \(k\), choose the initial integer to make
+\[
+ p^{mk}Y_j+\sum_{v=0}^{k-1}p^{m(k-1-v)}q^{mv}d_{j+mv}
+                              \equiv0\pmod{q^{mk}}.
+\]
+Coprimality permits this choice. Reduction modulo \(q^{mi}\) for
+\(i\le k\) and cancellation of \(p^{m(k-i)}\) give integrality at
+every intermediate step. Unused phases can start at zero.
+Restriction to a shorter prefix shows that \(H_m^*(N)\) is
+nondecreasing in \(N\).
+
+\begin{theorem}\label{unfiltered}
+For any word with digits in \(\{0,\ldots,A\}\) and a normal order
+\(a\), take \(1\le m<a\), \(N\ge2a-1\), \(n=a+m\), \(t=a-m\).
+Then
+\begin{equation}\label{finite}
+ \log H_m^*(N)\ge
+ \Gamma a-2m\log p-\log(1+A)-\log n
+                       -\frac{t}{2m}\log(C_A n).
+\end{equation}
+There are positive constants \(c_*,c_1,c_2\) depending only on \(p,q,A\)
+such that for all sufficiently large \(m\), every word as in
+\eqref{source} with
+\[
+        N\ge c_1 e^{2\Gamma m},\qquad
+        \log(X_0+A)\le\fl{c_* e^{2\Gamma m}}
+\]
+satisfies
+\begin{equation}\label{double}
+             \log H_m^*(N)\ge c_2 e^{2\Gamma m}/m .
+\end{equation}
+\end{theorem}
+\begin{proof}
+Use \(r=m\). If \eqref{finite} failed one could choose
+\[
+ \log n+\frac{t}{2m}\log(C_A n)<\log B<
+       \Gamma a-2m\log p-\log(1+A)-\log H_m^*(N).
+\]
+Then \(\log(\fl{B/n}+1)>\log(B/n)\), so Lemma~\ref{box}
+gives \(\delta<m\). We have \(W\le A\), \(p^m-q^m\ge1\), hence
+\eqref{budget} holds for a minimizing realization. But \(L=1\)
+misses all \(m\) roots, contradicting Proposition~\ref{charge}.
+
+Choose \(R\) as in Lemma~\ref{normal} and \(c_*>0\) so small that
+\(2(R+3)c_* C_A\le e^{-4}\). Put \(c_1=2(R+3)c_*\) and
+\(u=\fl{c_* e^{2\Gamma m}}\). The lemma gives \(a\) with
+\(u\le a\le(R+3)u\), so \(a>m\) and
+\(\log(C_A n)\le 2\Gamma m-4\) for large \(m\).
+The right side of \eqref{finite} is at least
+\(2a/m-O_{p,q,A}(m)\). Thus \(c_2=c_*/2\) works.
+\end{proof}
+
+\paragraph{One phase must be costly.}
+For a fixed infinite integer orbit, at each prime \(b\mid q\) the
+series
+\[
+              \xi_{m,j}=-p^{-m}\sum_{v\ge0} d_{j+mv}(q/p)^{mv},
+                \qquad 0\le j<m ,
+\]
+converges in \(\Q_b\). Suppose for each \(j\) the values at these
+primes are represented by one rational \(a_j/b_j\) in lowest terms,
+\(b_j>0\). Then \((b_j,q)=1\), since the series is integral at every
+such prime. Write \(h_j=\max(|a_j|,b_j)\). With \(D=\prod_j b_j\)
+and \(Y_j=D a_j/b_j\), iteration of \eqref{target} for \(L=1\)
+gives integers throughout. Indeed, the iterates can have denominator
+primes only dividing \(q\), and at each such prime the shifted series
+times \(D\) represents each iterate and is integral.
+It follows that \(H_m^*(N)\le\prod_j h_j\) for all \(N\).
+Thus for each sufficiently large \(m\), either a phase has no such
+common rational value, or
+\[
+                    \max_{j<m}\log h_j\ge c_2 e^{2\Gamma m}/m^2 .
+\]
+The phase may vary with \(m\). This conclusion does not decide
+irrationality at any particular phase.
+
+\section{Examples and limitations}\label{limits}
+
+\paragraph{A composite stride.}
+Take \(p=9\), \(q=8\), \(U_0=\cdots=U_5=1\). For all \(i\ge0\) let
+\[
+ U_{i+6}=\ceil{9^6U_i/8^6},\qquad
+ d_i=8^6U_{i+6}-9^6U_i,\qquad X_i=A_6(S)U_i.
+\]
+These are positive integer states satisfying \eqref{source} with
+\(0\le d_i\le8^6-1\), since \((8z-9)A_6=T_6\).
+For \(6\mid m\), the filter
+\[
+ L=T_m/T_6\in\Z[z],\qquad
+ W\le (8^6-1)\frac{9^m-8^m}{9^6-8^6}<9^m
+\]
+works with \(Y=U,D=1\). Indeed \(T_m(S)U=L(S)d\) and \(L\) has
+nonnegative coefficients. Iterating the ceiling recurrence gives
+\(U_i=O((9/8)^i)\) and hence \(X_i=O((9/8)^i)\). Thus both
+realizations meet the height cap for any fixed \(K\ge1\) and all
+sufficiently large multiples of six.
+Yet \(\deg L=m-6\), so \(A_m\nmid L\). In fact \(U_6=3\) gives
+\(d_0=3\cdot8^6-9^6>9\), whence \(W_0\ge d_0 9^{m-1}>9^m>W\).
+Thus even optimality can fail without \eqref{rough}. This example
+uses an enlarged alphabet and gives no binary counterexample.
+
+\paragraph{Normalization and scope.}
+With unrestricted rational coefficients the filter \(A_m/b\),
+\(D=b\), \(Y=X\) would divide the output size by any positive integer
+\(b\) within the height cap. Allowing \(D=0\) would permit \(Y=0\)
+for every filter. Our argument uses one integer filter and all
+phases in \eqref{functional}. It gives no bound for a single
+selected phase or for arbitrary position-dependent or nonlinear
+rules. The inequality \(p<q^2\) gives the positive margin \(\Gamma\)
+in \eqref{budget}. We draw no conclusion here for \(p\ge q^2\).
+For \(A<q-1\) the conclusions apply whenever the required prefixes
+exist. In particular they do not settle whether an infinite binary
+orbit with positive integer initial state exists in base \(9/8\).
+
+\paragraph{Changing the source.}
+The normal-order argument only needs an expanding rational source.
+If \eqref{source} instead uses fixed coprime \(p'>q'\ge2\),
+Lemma~\ref{normal} holds with \(p',q'\) in its proof. Its conditions
+on \(R\) are still possible. All subsequent arguments use the target
+\(p,q\) and the digits alone. Consequently the output and root bounds,
+the divisibility under \eqref{rough}, the stride average and the
+height bounds still hold with constants also depending on \(p',q'\).
+The automatic realization \(Y=X\) of the natural block sum uses
+equality of the bases.
+
+\small
+\begin{thebibliography}{9}
+\raggedright\setlength{\itemsep}{3pt}
+\bibitem{AMS}
+S.~Akiyama, V.~Marsault and J.~Sakarovitch.
+\href{https://dmtcs.episciences.org/en/articles/3742/download}{On subtrees of the
+representation tree in rational base numeration systems}.
+\emph{Discrete Mathematics \& Theoretical Computer Science}
+\textbf{20} (2018), no.~1, article 10.
+
+\bibitem{BV}
+A.~Bultheel and M.~Van Barel.
+\href{https://lirias.kuleuven.be/retrieve/ca59bac5-78eb-4552-80e2-cfb3b5fa3bdc}{Some
+applications of the Euclidean algorithm}.
+\emph{Proceedings of the Second International Colloquium on Numerical
+Analysis} (1994), 45--54.
+
+\bibitem{FHPS}
+C.~Frougny, P.~Heller, E.~Pelantov\'a and M.~Svobodov\'a.
+\(k\)-block parallel addition versus 1-block parallel addition in
+non-standard numeration systems.
+\href{https://arxiv.org/abs/1312.4858v1}{arXiv:1312.4858v1}, 2013.
+
+\bibitem{FPS}
+C.~Frougny, E.~Pelantov\'a and M.~Svobodov\'a.
+\href{https://cs.uwaterloo.ca/journals/JIS/VOL16/Frougny/frougny3.pdf}{Minimal
+digit sets for parallel addition in non-standard numeration systems}.
+\emph{Journal of Integer Sequences} \textbf{16} (2013), article 13.2.17.
+
+\bibitem{Sch}
+K.~Schmidt.
+\href{https://www.mat.univie.ac.at/~kschmidt/Publications/sofic.pdf}{Algebraic
+coding of expansive group automorphisms and two-sided beta-shifts}.
+\emph{Monatshefte f\"ur Mathematik} \textbf{129} (2000), 37--61.
+
+\bibitem{Simon}
+B.~Simon. The sharp form of the strong Szeg\H{o} theorem.
+\href{https://arxiv.org/abs/math/0402110}{arXiv:math/0402110}, 2004.
+\end{thebibliography}
+\end{document}

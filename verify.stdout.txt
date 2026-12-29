@@ -1,0 +1,13 @@
+Natural trajectories | stride cases 480
+Composite control | non-natural filters 8
+Regular binary words 101 kernel vectors 8334 nonzero cross determinants 5028
+Exact common heights 276 even minimizing witnesses 83
+Positive bound | order 12 stride 2 multipliers tested 51
+Positive bound | order 12 stride 3 multipliers tested 10
+Positive bound | order 14 stride 2 multipliers tested 341
+Positive bound | order 14 stride 3 multipliers tested 135
+Positive bound | order 20 stride 2 multipliers tested 70405
+Positive bound | order 20 stride 3 multipliers tested 228022
+Bounded search | stride 2 coefficient cap 3 height cap 2 minimum 5 minimizers 2
+Bounded search | stride 3 coefficient cap 9 height cap 3 minimum 15 minimizers 2
+All finite checks passed.
